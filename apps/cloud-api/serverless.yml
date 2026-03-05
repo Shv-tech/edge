@@ -1,0 +1,23 @@
+service: spatial-cloud-api
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  httpApi:
+    cors: true
+
+functions:
+  telemetryIngest:
+    handler: src/telemetry/index.handler
+    events:
+      - httpApi:
+          path: /v1/telemetry
+          method: post
+  verifyLicense:
+    handler: src/auth/index.handler
+    events:
+      - httpApi:
+          path: /v1/auth/verify
+          method: post
